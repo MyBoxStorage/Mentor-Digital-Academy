@@ -12,101 +12,105 @@ export default function Guarantee() {
       ref={sectionRef}
       className="relative py-16 md:py-20 overflow-hidden"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center"
+          className="relative rounded-3xl overflow-hidden"
+          style={{
+            background: 'linear-gradient(135deg, rgba(15,22,41,1) 0%, rgba(20,15,40,1) 100%)',
+            border: '1px solid rgba(124,58,237,0.3)',
+            boxShadow: '0 0 80px rgba(124,58,237,0.1)',
+          }}
         >
-          {/* Animated Seal */}
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={isInView ? { scale: 1, opacity: 1 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative inline-block mb-8"
-          >
-            <div className="relative w-32 h-32 md:w-40 md:h-40 mx-auto">
-              {/* Rotating outer ring */}
-              <svg
-                className="absolute inset-0 w-full h-full animate-spin-slow"
-                viewBox="0 0 160 160"
+          {/* Background glows */}
+          <div className="absolute top-0 left-0 w-64 h-64 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%)' }} />
+          <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(29,78,216,0.1) 0%, transparent 70%)' }} />
+
+          <div className="relative grid md:grid-cols-2 gap-0 items-center">
+            {/* Left — Seal */}
+            <div className="flex flex-col items-center justify-center p-10 md:border-r border-purple-primary/20">
+              <motion.div
+                initial={{ scale: 0.7, opacity: 0, rotate: -10 }}
+                animate={isInView ? { scale: 1, opacity: 1, rotate: 0 } : {}}
+                transition={{ duration: 0.7, delay: 0.2, type: 'spring', stiffness: 200 }}
+                className="relative w-48 h-48"
               >
-                <circle
-                  cx="80"
-                  cy="80"
-                  r="75"
-                  fill="none"
-                  stroke={`url(#${gradientId})`}
-                  strokeWidth="2"
-                  strokeDasharray="8 4"
-                />
-                <defs>
-                  <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#7C3AED" />
-                    <stop offset="100%" stopColor="#1D4ED8" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              
-              {/* Inner seal */}
-              <div className="absolute inset-4 rounded-full bg-gradient-to-br from-purple-primary/20 to-blue-royal/20 border border-purple-primary/40 flex flex-col items-center justify-center">
-                <svg className="w-12 h-12 text-purple-light mb-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                {/* Outer rotating ring */}
+                <svg className="absolute inset-0 w-full h-full animate-spin-slow" viewBox="0 0 200 200">
+                  <circle cx="100" cy="100" r="94" fill="none" stroke={`url(#${gradientId})`} strokeWidth="2" strokeDasharray="10 5" />
+                  <defs>
+                    <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#7C3AED" />
+                      <stop offset="100%" stopColor="#1D4ED8" />
+                    </linearGradient>
+                  </defs>
                 </svg>
-                <span className="font-mono text-xs text-purple-light font-bold">7 DIAS</span>
-              </div>
-            </div>
-          </motion.div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="font-display text-3xl md:text-4xl font-bold text-white mb-6"
-          >
-            Risco Zero. Satisfação Garantida ou Seu Dinheiro de Volta.
-          </motion.h2>
+                {/* Middle ring */}
+                <div className="absolute inset-3 rounded-full" style={{ border: '1px solid rgba(124,58,237,0.2)' }} />
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="text-lg text-text-secondary max-w-2xl mx-auto mb-8"
-          >
-            Se nos próximos 7 dias após a sua inscrição você não estiver satisfeito com o conteúdo, 
-            é só nos enviar um e-mail e devolvemos 100% do seu investimento. Sem burocracia, 
-            sem perguntas, sem letras miúdas. Sua confiança no nosso trabalho é nossa maior responsabilidade.
-          </motion.p>
+                {/* Inner seal */}
+                <div className="absolute inset-6 rounded-full flex flex-col items-center justify-center" style={{ background: 'linear-gradient(135deg, rgba(124,58,237,0.25) 0%, rgba(29,78,216,0.2) 100%)', border: '1px solid rgba(124,58,237,0.4)' }}>
+                  <svg className="w-10 h-10 text-purple-light mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.955 11.955 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                  </svg>
+                  <span className="font-mono text-lg font-bold text-white">7</span>
+                  <span className="font-mono text-xs text-purple-light font-semibold tracking-widest">DIAS</span>
+                </div>
+              </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="flex flex-wrap justify-center gap-4"
-          >
-            <div className="flex items-center gap-2 px-4 py-2 bg-purple-primary/10 border border-purple-primary/30 rounded-full">
-              <svg className="w-5 h-5 text-purple-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span className="text-sm text-white">Garantia Incondicional</span>
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={isInView ? { opacity: 1 } : {}}
+                transition={{ duration: 0.5, delay: 0.5 }}
+                className="mt-6 text-center text-text-muted text-sm font-medium uppercase tracking-widest"
+              >
+                Garantia Incondicional
+              </motion.p>
             </div>
-            <div className="flex items-center gap-2 px-4 py-2 bg-purple-primary/10 border border-purple-primary/30 rounded-full">
-              <svg className="w-5 h-5 text-purple-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span className="text-sm text-white">7 Dias Completos</span>
+
+            {/* Right — Content */}
+            <div className="p-10">
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.3 }}
+              >
+                <p className="text-purple-light text-xs font-semibold uppercase tracking-widest mb-3">Risco Zero</p>
+                <h2 className="font-display text-3xl md:text-4xl font-bold text-white leading-tight mb-6">
+                  Satisfação Garantida ou Seu Dinheiro de Volta.
+                </h2>
+                <p className="text-text-secondary leading-relaxed mb-8">
+                  Se nos próximos 7 dias após a sua inscrição você não estiver satisfeito com o conteúdo, é só nos enviar um e-mail e devolvemos 100% do seu investimento. Sem burocracia, sem perguntas, sem letras miúdas.
+                </p>
+
+                <div className="space-y-3">
+                  {[
+                    { icon: '✓', label: 'Garantia Incondicional de 7 dias' },
+                    { icon: '✓', label: 'Devolução 100% do valor investido' },
+                    { icon: '✓', label: 'Sem perguntas ou burocracia' },
+                  ].map((item, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, x: 10 }}
+                      animate={isInView ? { opacity: 1, x: 0 } : {}}
+                      transition={{ duration: 0.4, delay: 0.5 + i * 0.1 }}
+                      className="flex items-center gap-3"
+                    >
+                      <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-green-400 font-bold text-sm" style={{ background: 'rgba(34,197,94,0.15)', border: '1px solid rgba(34,197,94,0.25)' }}>
+                        {item.icon}
+                      </div>
+                      <span className="text-text-secondary text-sm">{item.label}</span>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
             </div>
-            <div className="flex items-center gap-2 px-4 py-2 bg-purple-primary/10 border border-purple-primary/30 rounded-full">
-              <svg className="w-5 h-5 text-purple-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span className="text-sm text-white">Devolução Integral</span>
-            </div>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
-
     </section>
   )
 }
