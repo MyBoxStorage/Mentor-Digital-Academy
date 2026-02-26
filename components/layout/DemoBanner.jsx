@@ -42,7 +42,9 @@ export default function DemoBanner() {
             }}
           >
             <div className="flex items-center justify-center gap-2 max-w-7xl mx-auto">
-              <span className="text-lg">⚡</span>
+              <svg className="w-4 h-4 text-white flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
               <span className="font-medium">
                 Esta é uma página de demonstração do portfólio da Global Landing — conteúdo fictício para fins ilustrativos.
               </span>

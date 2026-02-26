@@ -58,7 +58,9 @@ export default function CountdownTimer({ label = "Oferta especial encerra em:" }
     <div className="flex flex-col items-center">
       {label && (
         <p className="text-sm md:text-base text-text-secondary mb-4 flex items-center gap-2">
-          <span className="text-yellow-400">⚡</span> {label}
+          <svg className="w-4 h-4 text-purple-light flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg> {label}
         </p>
       )}
       <div className="flex items-start gap-2 md:gap-4">

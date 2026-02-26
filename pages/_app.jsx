@@ -92,10 +92,58 @@ function GlobalAurora() {
   )
 }
 
+function GrainOverlay() {
+  const canvasRef = useRef(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    canvas.width = 256
+    canvas.height = 256
+    let animationId
+
+    const renderGrain = () => {
+      const imageData = ctx.createImageData(256, 256)
+      const data = imageData.data
+      for (let i = 0; i < data.length; i += 4) {
+        const value = Math.random() * 255
+        data[i] = value
+        data[i + 1] = value
+        data[i + 2] = value
+        data[i + 3] = 255
+      }
+      ctx.putImageData(imageData, 0, 0)
+      animationId = requestAnimationFrame(renderGrain)
+    }
+
+    renderGrain()
+    return () => cancelAnimationFrame(animationId)
+  }, [])
+
+  return (
+    <canvas
+      ref={canvasRef}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        zIndex: 9998,
+        pointerEvents: 'none',
+        opacity: 0.08,
+        mixBlendMode: 'soft-light',
+        imageRendering: 'pixelated',
+      }}
+    />
+  )
+}
+
 export default function App({ Component, pageProps }) {
   return (
     <div style={{ position: 'relative', background: '#0A0F1E', minHeight: '100vh' }}>
       <GlobalAurora />
+      <GrainOverlay />
       <div style={{ position: 'relative', zIndex: 1 }}>
         <Component {...pageProps} />
       </div>

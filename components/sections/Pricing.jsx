@@ -45,7 +45,7 @@ const plans = [
     price: 997,
     originalPrice: 1497,
     installment: '93,10',
-    badge: 'MAIS POPULAR 🔥',
+    badge: 'MAIS POPULAR',
     featured: true,
     features: [
       { text: 'Acesso completo a todos os 10 módulos', included: true },
@@ -64,7 +64,7 @@ const plans = [
     name: 'Mastermind',
     price: 1997,
     installment: '186,60',
-    badge: 'ELITE ⚡',
+    badge: 'ELITE',
     featured: false,
     isPremium: true,
     features: [
